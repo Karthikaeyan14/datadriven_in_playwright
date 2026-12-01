@@ -1,0 +1,12 @@
+[
+    {
+      "email": "laura.taylor1234@example.com",
+      "password": "test123",
+      "validity":"valid"
+    },
+    {
+        "email":"laura@gmail.com",
+        "password":"test123",
+         "validity":"invalid"
+    }
+]
