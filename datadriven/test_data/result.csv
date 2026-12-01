@@ -1,0 +1,3 @@
+﻿"email","password","validity"
+"laura.taylor1234@example.com","test123","valid"
+"laura@gmail.com","test123","invalid"
