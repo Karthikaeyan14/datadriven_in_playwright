@@ -5,22 +5,20 @@ import csv
 from pathlib import Path
 
 
-login_data=[]
 CSV_FILE = Path(__file__).parent / "test_data" / "result.csv"
+login_data=[]
+
 #DictReader is key
-reader=csv.DictReader(CSV_FILE)
-for row in reader:
-    login_data.append((row['email'],row['password'],row['validity']))
+with open(CSV_FILE, newline="", encoding="utf-8-sig") as f:
+    reader = csv.DictReader(f)
+    
+    for row in reader:
+        print("ROW:", row)
+        login_data.append((row["email"], row["password"], row["validity"]))
 
 
-@pytest.mark.parametrize("email,password,validity",[
-    (data["email"], data["password"], data["validity"]) for data in login_data
-])
-
-def test_login_details_with_csv(test_list_item,page:Page):
-    email=test_list_item["email"]
-    password=test_list_item["password"]
-    validity=test_list_item["validity"]
+@pytest.mark.parametrize("email,password,validity", login_data)
+def test_login_details_with_csv(page: Page, email, password, validity):
     page.goto("https://demowebshop.tricentis.com/login")
     page.locator("#Email").fill(email)
     page.locator("#Password").fill(password)

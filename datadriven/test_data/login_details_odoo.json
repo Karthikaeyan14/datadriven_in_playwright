@@ -1,0 +1,13 @@
+[
+
+    {
+        "username":"vijay1412@gmail.com",
+        "password":"Vijaykumar@14",
+        "validity":"valid"
+    },
+    {
+        "username":"Vijaykumar@14",
+        "password":"admin",
+        "validity":"invalid"
+    }
+]
